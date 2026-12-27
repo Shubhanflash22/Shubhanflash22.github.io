@@ -34,13 +34,19 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
 h1,h2,h3,p,ul,figure,dl,dd{margin:0;padding:0}
 ul{list-style:none}
-section{scroll-margin-top:24px}
+html{scroll-padding-top:60px}
+.sec{scroll-margin-top:-40px}
 .wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--gut)}
 
 /* ---------- top ---------- */
-.nav{display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:flex-end;padding-top:24px;font-size:15px}
-.nav a{text-decoration:none;color:var(--soft);padding:6px 0}
+.topbar{position:sticky;top:0;z-index:10;background:var(--ground);border-bottom:1px solid transparent;transition:border-color .2s}
+.topbar.down{border-color:var(--rule)}
+.nav{display:flex;gap:26px;align-items:center;height:60px;font-size:15px;white-space:nowrap}
+.nav a{text-decoration:none;color:var(--soft);padding:8px 0;transition:color .15s}
 .nav a:hover{color:var(--text)}
+.nav a.here{color:var(--red)}
+.nav .home{margin-right:auto;color:var(--text);font:600 1.05rem/1 var(--display);font-stretch:112%;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.topbar.down .home{opacity:1;visibility:visible}
 .nav .resume{color:var(--text);text-decoration:underline;text-decoration-color:var(--red)}
 .intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(28px,5vw,88px);align-items:end;padding-top:clamp(28px,6vh,72px)}
 .intro h1{font:600 clamp(3rem,8.2vw,7.4rem)/.88 var(--display);font-stretch:125%;letter-spacing:-.035em;margin-left:-.04em}
@@ -49,7 +55,7 @@ section{scroll-margin-top:24px}
 .portrait{width:112px;height:112px;object-fit:cover;border-radius:50%;margin-bottom:18px;display:block}
 
 /* ---------- timeline ---------- */
-.time{position:relative;margin-top:clamp(20px,4vh,40px);padding-top:104px;scroll-margin-top:0}
+.time{position:relative;margin-top:clamp(20px,4vh,40px);padding-top:104px;scroll-margin-top:8px}
 .time>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .time path{fill:none;stroke-width:4;stroke-linecap:round}
 .time .edu path,.edu-l{stroke:var(--blue)}
@@ -146,7 +152,9 @@ section{scroll-margin-top:24px}
 
 @media (max-width:880px){
   .intro,.research,.row,.hacks,.lanes,.more ul,.reach{grid-template-columns:minmax(0,1fr)}
-  .nav{justify-content:flex-start}
+  .nav{overflow-x:auto;scrollbar-width:none;gap:22px;height:54px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav .home{display:none}
   .time{padding-top:8px}.time>svg{display:none}
   .lanes{gap:44px}
   .e,.w{grid-column:1;grid-row:auto!important}
@@ -162,15 +170,19 @@ section{scroll-margin-top:24px}
 </head>
 <body>
 
-<header class="wrap">
-  <nav class="nav" aria-label="Page">
+<div class="topbar">
+  <nav class="nav wrap" aria-label="Page">
+    <a class="home" href="#top">Shubhan Mital</a>
     <a href="#path">Education and work</a>
     <a href="#research">Research</a>
     <a href="#work">Projects</a>
     <a href="#hackathons">Hackathons</a>
+    <a href="#skillset">Skills</a>
     <a href="#contact">Contact</a>
     <a class="resume" href="./shubhan_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </nav>
+</div>
+<header class="wrap">
   <div class="intro">
     <h1>Shubhan<br>Mital</h1>
     <div>
@@ -459,6 +471,20 @@ new ResizeObserver(wire).observe(web);
 document.fonts&&document.fonts.ready.then(wire);
 
 rails(true);
+
+/* top bar: mark the section being read */
+const bar=$(".topbar"), marks=[...bar.querySelectorAll('a[href^="#"]:not(.home)')].map(a=>[a,$(a.getAttribute("href"))]);
+let here=null;
+function mark(){
+  bar.classList.toggle("down",scrollY>260);
+  const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+  let now=null; marks.forEach(([a,t])=>{ if(t.getBoundingClientRect().top<innerHeight*.4) now=a; });
+  if(end) now=marks.at(-1)[0];
+  if(now===here) return; here=now;
+  marks.forEach(([a])=>{ a.classList.toggle("here",a===now); a===now?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"); });
+  const nav=bar.firstElementChild; if(now&&nav.scrollWidth>nav.clientWidth) nav.scrollTo({left:now.offsetLeft-nav.clientWidth/2+now.offsetWidth/2,behavior:calm?"auto":"smooth"});
+}
+addEventListener("scroll",mark,{passive:true}); mark();
 new ResizeObserver(()=>rails()).observe($("#path"));
 document.fonts&&document.fonts.ready.then(()=>rails());
 </script>
