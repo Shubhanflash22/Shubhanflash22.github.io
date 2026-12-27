@@ -309,27 +309,27 @@ const SKILLS = {
    gap: from/to are drawn to scale between 0 and max.
    Optional: img:"file.jpg", alt:"what it shows" */
 const WORK = [
-  {id:"solar", title:"SolarInvestAgent", meta:"Course project, ECE 285. Winter 2026",
+  {id:"solar", title:"SolarInvestAgent: Agentic AI for Residential Solar and Battery Sizing", short:"SolarInvestAgent", meta:"Course project, Winter 2026",
    gap:{big:"13.8×", what:"lower panel-count error than asking an LLM directly", from:277.35,to:20.05,max:277.35,fl:"277 LLM alone",tl:"20"},
    body:"Tells a San Diego household how many solar panels and batteries to buy. A language model handles the conversation, but it never does the math: every sizing and cost decision goes to a solver. Each answer then passes three checks before anyone sees it. Tested on 20 household scenarios.",
    skills:["LangGraph","AI agents","RAG","LLM evaluation","Optimization","Python","Kubernetes"],
-   links:[["Agent code","https://github.com/Shubhanflash22/pv_cell_Agent"],["LLM-only version","https://github.com/Shubhanflash22/pv_cell_LLM"],["Course repo","https://github.com/Shubhanflash22/ECE-285-Agentic-AI-in-Smartgrids"]]},
-  {id:"goodreads", title:"Goodreads recommender", short:"Goodreads", meta:"Course project, CSE 258. Fall 2026",
+   links:[["Agent code","https://github.com/Shubhanflash22/pv_cell_Agent"],["LLM-only version","https://github.com/Shubhanflash22/pv_cell_LLM"],["Project repo","https://github.com/Shubhanflash22/ECE-285-Agentic-AI-in-Smartgrids"]]},
+  {id:"goodreads", title:"Goodreads Recommender System", short:"Goodreads", meta:"Course project, Fall 2026",
    gap:{big:"27%", what:"lower rating error than the course baseline", from:.743,to:.540,max:.743,fl:"0.743 baseline",tl:"0.540"},
    body:"Six prediction tasks on Goodreads data: ratings, what someone reads next, and how long until they do. I wrote the matrix factorization from scratch and stacked it with neural and boosted-tree models. It beat the baseline on all six, and next-book accuracy went from 81.9% to 92.1%.",
    skills:["PyTorch","Recommender systems","Scikit-learn","Python"],
    links:[["Code","https://github.com/Shubhanflash22/CSE-258-Recommenders-System-Web-Mining"]]},
-  {id:"f1", title:"F1 finishing positions", meta:"Course project, CSE 258. Fall 2026",
+  {id:"f1", title:"F1 Finishing Position Prediction", short:"F1 Finishing Position", meta:"Course project, Fall 2026",
    gap:{big:"21%", what:"closer than assuming everyone finishes where they start", from:2.89,to:2.29,max:2.89,fl:"2.89 places off, from the grid",tl:"2.29"},
    body:"Predicts where each driver will finish, using only what is known before the race. That rule shaped all 56 features. I compared 11 model families on past seasons and kept the whole 2025 season untouched for the final test.",
    skills:["XGBoost","Scikit-learn","Time-series forecasting","Hypothesis testing","Python"],
    links:[["Code","https://github.com/Shubhanflash22/CSE-258-Recommenders-System-Web-Mining"]]},
-  {id:"sr", title:"Super-resolution that stays faithful", short:"Super-resolution", meta:"Team of three, ECE 285. Fall 2026",
+  {id:"sr", title:"Faithful Diffusion-Based Super-Resolution", short:"Super-Resolution", meta:"Team of three, Fall 2026",
    gap:{big:"40%", what:"of the compute, for 90 to 95% of the perceptual gain", from:100,to:40,max:100,fl:"100% full run",tl:"40%"},
    body:"Diffusion models sharpen a small image by inventing detail, and sometimes they invent too much. We added a dial for how much the model may make up, and a constraint that keeps the result consistent with the original. Checked on 85,368 scored outputs.",
    skills:["PyTorch","Diffusion models","Computer vision","Hypothesis testing","Kubernetes","Python"],
    links:[["Code","https://github.com/Shubhanflash22/ECE-285-Deep-Generative-Models"]]},
-  {id:"guard", title:"Provenance Guard", meta:"CodePath AI201. Fall 2026",
+  {id:"guard", title:"Provenance Guard: AI-Text Detection", short:"Provenance Guard", meta:"CodePath course project, Fall 2026",
    gap:{big:"47 of 56", what:"attacks held, up from 39", from:39,to:47,max:56,fl:"39 first version",tl:"47"},
    body:"A service that estimates whether a text was written by AI, says so in plain language, and lets the writer appeal. I tested it with 56 adversarial requests. The worst failure was accusing real people, and after retuning, wrongful accusations fell from 6 of 8 test cases to none.",
    skills:["PyTorch","LLM evaluation","Python"],
@@ -339,16 +339,16 @@ const WORK = [
 /* Shorter list under the main projects. */
 const G = "https://github.com/Shubhanflash22/";
 const MORE = [
-  {title:"The Unofficial Guide", body:"Answers questions from 14 regional guides, cites its sources, and refuses when the guides do not cover it.", link:G+"ai201-project1-unofficial-guide-starter-v2026", skills:["RAG","LLM evaluation","Python"]},
-  {title:"FitFindr", body:"A shopping agent that searches thrift listings, compares prices, and suggests an outfit.", link:G+"ai201-project2-fitfindr-starter-v2026", skills:["AI agents","LLM evaluation","Python"]},
-  {title:"TakeMeter", body:"A fine-tuned DistilBERT that sorts cricket posts into four kinds of take.", link:G+"ai201-project3-takemeter-starter-v2026", skills:["PyTorch","Fine-tuning","Python"]},
-  {title:"Better starting noise for image generation", short:"Starting noise", body:"Improves how well SDXL places objects by 10.6 points, by choosing and editing its starting noise.", link:G+"ECE-271B-Statistical-Learning-2", skills:["PyTorch","Diffusion models","Hypothesis testing","Docker","Kubernetes","Python"]},
-  {title:"StayTuned", body:"Tells attentive from distracted students using a webcam and microphone. Team project.", link:G+"ECE-228-ML-for-Physical-Applications", skills:["TensorFlow","PyTorch","Computer vision","ESP32","Python"]},
-  {title:"F1 race outcome predictor", short:"F1 race outcomes", body:"Four seasons of results in PostgreSQL, three stacked models, and an app to try any starting grid.", link:G+"F1-Quali-V-Race", skills:["SQL","PostgreSQL","XGBoost","TensorFlow","Docker","Node.js","Time-series forecasting","Python"]},
-  {title:"JobForge", body:"Tailors a LaTeX resume to a job description with small, checked edits, and tracks applications.", link:G+"JobForge", skills:["Node.js"]},
-  {title:"Robot planning and control", short:"Robot planning", body:"One policy that solves 36 door-and-key mazes, 3D path planning, and trajectory tracking.", link:G+"ECE-276B-Planning-and-Learning-in-Robotics", skills:["Optimization","Python"]},
-  {title:"SLAM and orientation tracking", short:"SLAM", body:"Maps a space and tracks a robot through it from lidar, cameras, and motion sensors.", link:G+"ECE-276A-Sensing-and-Estimation-in-Robotics", skills:["PyTorch","Computer vision","Python"]},
-  {title:"Battery power-loss prediction", short:"Battery losses", body:"Neural networks that predict losses in flow batteries used for grid storage.", link:G+"VRFB-Power-loss-Prediction-using-Deep-learning", skills:["PyTorch","TensorFlow","Time-series forecasting","Python"]}
+  {title:"The Unofficial Guide: RAG Question Answering", short:"The Unofficial Guide", body:"Answers questions from 14 regional guides, cites its sources, and refuses when the guides do not cover it.", link:G+"ai201-project1-unofficial-guide-starter-v2026", skills:["RAG","LLM evaluation","Python"]},
+  {title:"FitFindr: Thrift Shopping Agent", short:"FitFindr", body:"A shopping agent that searches thrift listings, compares prices, and suggests an outfit.", link:G+"ai201-project2-fitfindr-starter-v2026", skills:["AI agents","LLM evaluation","Python"]},
+  {title:"TakeMeter: Cricket Discourse Classifier", short:"TakeMeter", body:"A fine-tuned DistilBERT that sorts cricket posts into four kinds of take.", link:G+"ai201-project3-takemeter-starter-v2026", skills:["PyTorch","Fine-tuning","Python"]},
+  {title:"Spatial-Aware Noise for Text-to-Image Diffusion", short:"Spatial-Aware Noise", body:"Improves how well SDXL places objects by 10.6 points, by choosing and editing its starting noise.", link:G+"ECE-271B-Statistical-Learning-2", skills:["PyTorch","Diffusion models","Hypothesis testing","Docker","Kubernetes","Python"]},
+  {title:"StayTuned: Multimodal Attention Detection", short:"StayTuned", body:"Tells attentive from distracted students using a webcam and microphone. Team project.", link:G+"ECE-228-ML-for-Physical-Applications", skills:["TensorFlow","PyTorch","Computer vision","ESP32","Python"]},
+  {title:"F1 Race Outcome Predictor", short:"F1 Race Outcome", body:"Four seasons of results in PostgreSQL, three stacked models, and an app to try any starting grid.", link:G+"F1-Quali-V-Race", skills:["SQL","PostgreSQL","XGBoost","TensorFlow","Docker","Node.js","Time-series forecasting","Python"]},
+  {title:"JobForge: AI Resume Tailor and Job Tracker", short:"JobForge", body:"Tailors a LaTeX resume to a job description with small, checked edits, and tracks applications.", link:G+"JobForge", skills:["Node.js"]},
+  {title:"Planning and Learning in Robotics", short:"Robot Planning", body:"One policy that solves 36 door-and-key mazes, 3D path planning, and trajectory tracking.", link:G+"ECE-276B-Planning-and-Learning-in-Robotics", skills:["Optimization","Python"]},
+  {title:"LiDAR SLAM and Visual-Inertial Odometry", short:"LiDAR SLAM and VIO", body:"Maps a space and tracks a robot through it from lidar, cameras, and motion sensors.", link:G+"ECE-276A-Sensing-and-Estimation-in-Robotics", skills:["PyTorch","Computer vision","Python"]},
+  {title:"Renewable Energy Storage Optimization", short:"Energy Storage", body:"Neural networks that predict losses in flow batteries used for grid storage.", link:G+"VRFB-Power-loss-Prediction-using-Deep-learning", skills:["PyTorch","TensorFlow","Time-series forecasting","Python"]}
 ];
 
 /* Skills used in the research section and in jobs. */
@@ -360,16 +360,16 @@ const JOBS = [
 const RESEARCH = {id:"research", title:"Research", skills:["PyTorch","Computer vision","Fine-tuning","Bayesian inference","Optimization","Python","Julia"]};
 
 const HACKS = [
-  {id:"braille", title:"BrailleAI", meta:"UC Berkeley AI Hackathon, June 2026", award:"Won Best Use of Orkes", skills:["PyTorch","Computer vision","ESP32","Python"],
+  {id:"braille", title:"BrailleAI: A Two-Way Voice for the DeafBlind", short:"BrailleAI", meta:"UC Berkeley AI Hackathon, June 2026", award:"Won Best Use of Orkes", skills:["PyTorch","Computer vision","ESP32","Python"],
    body:"Most tools for DeafBlind people help them receive information, not reply. This one goes both ways: speech becomes Braille, with a cue for the speaker's emotion, and typed Braille is spoken aloud.",
    links:[["Devpost","https://devpost.com/software/brailleai-a-two-way-voice-for-the-deafblind"],["Video","https://www.youtube.com/watch?v=iX5XIWncCkA"],["Code","https://github.com/lili1501/Refreshable_Braille_Display"]]},
-  {id:"headroom", title:"Headroom", skills:["Optimization","FastAPI","Docker","Python"], meta:"Cal Hacks 13.0, September 2026",
+  {id:"headroom", title:"Headroom: Storm-Resilient Feeder Control", short:"Headroom", skills:["Optimization","FastAPI","Docker","Python"], meta:"Cal Hacks 13.0, September 2026",
    body:"Keeps a power line from overheating in a storm by deciding which loads to switch off, lowest priority first. It plans 48 hours ahead over 10 weather scenarios and corrects itself every 15 minutes.",
    links:[["Devpost","https://devpost.com/software/headroom-pu48b3"],["Video","https://www.youtube.com/watch?v=9PWmdQWXwss"],["Code","https://github.com/Shubhanflash22/Headroom"]]},
-  {id:"arm", title:"Obstacle-avoiding robotic arm", short:"Robotic arm", skills:["Computer vision","ESP32","Python"], meta:"July 2026",
+  {id:"arm", title:"Robotic Arm Obstacle Avoidance", short:"Robotic Arm", skills:["Computer vision","ESP32","Python"], meta:"July 2026",
    body:"Finds the arm and its obstacles on camera, then plans a path around them, all on the device. The detector reached 0.985 mAP50 on 765 labeled frames.",
    links:[["Code","https://github.com/Shubhanflash22/arm-obstacle-avoidance"]]},
-  {id:"safe", title:"SAFE", skills:["Node.js"], meta:"Reboot the Earth, April 2026",
+  {id:"safe", title:"SAFE: Smart Analytics for Fire Emergencies", short:"SAFE", skills:["Node.js"], meta:"Reboot the Earth, April 2026",
    body:"Simulates how a wildfire spreads across 3D terrain from wind, fuel, moisture, and slope. You can drop water or cut a fireline and see what changes.",
    links:[["Submission","https://idea.unite.un.org/servlet/hype/IMT?documentTableId=3087910369714271678&userAction=Browse&templateName=&documentId=e54fa4ae4e524eb71c0b3b16abd2eeef"],["Code","https://github.com/Shubhanflash22/SAFE"]]}
 ];
