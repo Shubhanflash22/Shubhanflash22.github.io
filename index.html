@@ -48,8 +48,8 @@ html{scroll-padding-top:60px}
 .nav .home{margin-right:auto;color:var(--text);font:600 1.05rem/1 var(--display);font-stretch:112%;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .topbar.down .home{opacity:1;visibility:visible}
 .nav .resume{color:var(--text);text-decoration:underline;text-decoration-color:var(--red)}
-.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(28px,5vw,88px);align-items:end;padding-top:clamp(28px,6vh,72px)}
-.intro h1{font:600 clamp(3rem,8.2vw,7.4rem)/.88 var(--display);font-stretch:125%;letter-spacing:-.035em;margin-left:-.04em}
+.intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:center;padding-top:clamp(28px,6vh,72px)}
+.intro h1{font:600 clamp(3.4rem,10.2vw,9.2rem)/.88 var(--display);font-stretch:125%;letter-spacing:-.035em;margin-left:-.04em}
 .intro .say{font:500 clamp(1.25rem,1.9vw,1.6rem)/1.32 var(--display);font-stretch:104%;text-wrap:balance}
 .intro .who{color:var(--soft);margin-top:14px;max-width:52ch}
 .portrait{width:112px;height:112px;object-fit:cover;border-radius:50%;margin-bottom:18px;display:block}
@@ -142,16 +142,18 @@ html{scroll-padding-top:60px}
 .hack p.body{margin-top:12px;max-width:58ch}
 .hack .links{margin-top:12px;font-size:15.5px}
 .end{padding-bottom:clamp(56px,9vh,100px)}
-.reach{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px clamp(32px,6vw,96px);align-items:start;margin-top:30px}
-.reach .mail{font:500 clamp(1.7rem,3.9vw,3.3rem)/1.1 var(--display);font-stretch:112%;letter-spacing:-.02em;text-decoration:none;color:var(--blue);transition:color .15s}
-.reach .mail:hover{color:var(--red)}
-.reach li a{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none}
-.reach li:first-child a{padding-top:4px}
-.reach li span{color:var(--soft);transition:color .15s}
-.reach li a:hover span{color:var(--red)}
+.sec.end>h2{font-weight:800}
+.reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:32px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.reach a{display:block;height:100%;padding:clamp(18px,2.2vw,30px);background:var(--ground);text-decoration:none;transition:background-color .15s}
+.reach span{display:block;color:var(--soft);font-size:15px}
+.reach b{display:block;margin-top:6px;font:600 clamp(1rem,1.75vw,1.45rem)/1.25 var(--display);font-stretch:106%;transition:color .15s}
+.reach a:hover{background:var(--raised)}
+.reach a:hover b{color:var(--red)}
+.reach a:focus-visible{outline-offset:-4px}
 
 @media (max-width:880px){
-  .intro,.research,.row,.hacks,.lanes,.more ul,.reach{grid-template-columns:minmax(0,1fr)}
+  .intro,.research,.row,.hacks,.lanes,.more ul{grid-template-columns:minmax(0,1fr)}
+  .intro h1{font-size:min(17vw,8rem)}
   .nav{overflow-x:auto;scrollbar-width:none;gap:22px;height:54px}
   .nav::-webkit-scrollbar{display:none}
   .nav .home{display:none}
@@ -163,6 +165,7 @@ html{scroll-padding-top:60px}
 }
 @media (max-width:480px){
   body{font-size:16px}
+  .reach{grid-template-columns:repeat(2,minmax(0,1fr))}.reach a{padding:16px 14px}
   .web{font-size:13.5px}.web button,.web a{padding:5px 0}.web h3{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -289,16 +292,14 @@ html{scroll-padding-top:60px}
 
 <footer class="end wrap sec" id="contact">
   <h2>Contact</h2>
-  <div class="reach">
-    <a class="mail" href="mailto:smital@ucsd.edu">smital@ucsd.edu</a>
-    <ul>
-      <li><a href="tel:+18582147189">Phone <span>+1 858 214 7189</span></a></li>
-      <li><a href="https://www.linkedin.com/in/shubhan-mital/" target="_blank" rel="noopener">LinkedIn <span>shubhan-mital</span></a></li>
-      <li><a href="https://github.com/Shubhanflash22" target="_blank" rel="noopener">GitHub <span>Shubhanflash22</span></a></li>
-      <li><a href="https://scholar.google.com/citations?hl=en&amp;user=ZU2NogUAAAAJ" target="_blank" rel="noopener">Google Scholar <span>Publications</span></a></li>
-      <li><a href="./shubhan_Resume.pdf" target="_blank" rel="noopener">Résumé <span>PDF</span></a></li>
-    </ul>
-  </div>
+  <ul class="reach">
+    <li><a href="mailto:smital@ucsd.edu"><span>Email</span><b>smital@ucsd.edu</b></a></li>
+    <li><a href="tel:+18582147189"><span>Phone</span><b>+1 858 214 7189</b></a></li>
+    <li><a href="./shubhan_Resume.pdf" target="_blank" rel="noopener"><span>Résumé</span><b>Open the PDF</b></a></li>
+    <li><a href="https://www.linkedin.com/in/shubhan-mital/" target="_blank" rel="noopener"><span>LinkedIn</span><b>shubhan-mital</b></a></li>
+    <li><a href="https://github.com/Shubhanflash22" target="_blank" rel="noopener"><span>GitHub</span><b>Shubhanflash22</b></a></li>
+    <li><a href="https://scholar.google.com/citations?hl=en&amp;user=ZU2NogUAAAAJ" target="_blank" rel="noopener"><span>Google Scholar</span><b>Publications</b></a></li>
+  </ul>
 </footer>
 
 <script>
