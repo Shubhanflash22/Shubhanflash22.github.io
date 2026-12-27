@@ -115,40 +115,47 @@ section{scroll-margin-top:24px}
 .more ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(32px,6vw,96px);margin-top:24px}
 .more a,.more b{font-weight:600}
 .more p{color:var(--soft);font-size:16px;line-height:1.5;margin-top:2px;max-width:52ch}
-.index{columns:3;column-gap:clamp(32px,5vw,80px);margin-top:36px}
-.index h3{font:600 1.15rem/1.3 var(--display);font-stretch:108%;color:var(--blue);margin-bottom:14px;break-after:avoid}
-.index div+h3{margin-top:34px}
-.index div{break-inside:avoid;margin-bottom:14px}
-.index dt{font-weight:600;line-height:1.35}
-.index dd{color:var(--soft);font-size:15.5px;line-height:1.5}
-.index a{text-decoration:none;transition:color .15s}
-.index.on dt,.index.on dd{color:#5d596d}
-.index.on .hit dt{color:var(--text)}
-.index a.same,.index a:hover{color:var(--red)}
+.web{position:relative;display:flex;justify-content:space-between;margin-top:32px;font-size:16px;line-height:1.3}
+.web>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.web>div{position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.web h3{font:500 15px/1.3 var(--body);color:var(--soft);padding:11px 0 2px}
+.web h3:first-child{padding-top:0}
+.web .to{align-items:flex-start}
+.web button,.web a{display:block;text-align:left;text-decoration:none;font-weight:500;padding:2px 0;transition:color .15s}
+.web path{fill:none;stroke:url(#wire);stroke-width:1;opacity:.2;transition:opacity .2s}
+.web.on path{opacity:.05}
+.web.on path.lit{opacity:1;stroke-width:2}
+.web.on button,.web.on a{color:#625e73}
+.web.on .lit{color:var(--text)}
+.web.on .from .me{color:var(--blue)}
+.web.on .to .me{color:var(--red)}
 .index-note{margin-top:14px;color:var(--soft);max-width:72ch}
-@media (hover:none){.index-note span{display:none}}
-
+.touch{display:none}
+@media (hover:none){.index-note .touch{display:inline}.index-note .mouse{display:none}}
 .hacks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(32px,6vw,96px);margin-top:32px}
 .hack p.body{margin-top:12px;max-width:58ch}
 .hack .links{margin-top:12px;font-size:15.5px}
-.end{margin-top:clamp(84px,13vh,150px);border-top:1px solid var(--rule);padding-block:clamp(40px,7vh,76px)}
-.end h2{font:600 clamp(1.7rem,3.4vw,2.8rem)/1.12 var(--display);font-stretch:112%;letter-spacing:-.02em;max-width:18ch}
-.end .mail{display:inline-block;margin-top:20px;font-size:1.2rem}
-.end .links{margin-top:18px}
+.end{padding-bottom:clamp(56px,9vh,100px)}
+.reach{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px clamp(32px,6vw,96px);align-items:start;margin-top:30px}
+.reach .mail{font:500 clamp(1.7rem,3.9vw,3.3rem)/1.1 var(--display);font-stretch:112%;letter-spacing:-.02em;text-decoration:none;color:var(--blue);transition:color .15s}
+.reach .mail:hover{color:var(--red)}
+.reach li a{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.reach li:first-child a{padding-top:4px}
+.reach li span{color:var(--soft);transition:color .15s}
+.reach li a:hover span{color:var(--red)}
 
 @media (max-width:880px){
-  .intro,.research,.row,.hacks,.lanes,.more ul{grid-template-columns:minmax(0,1fr)}
+  .intro,.research,.row,.hacks,.lanes,.more ul,.reach{grid-template-columns:minmax(0,1fr)}
   .nav{justify-content:flex-start}
   .time{padding-top:8px}.time>svg{display:none}
   .lanes{gap:44px}
   .e,.w{grid-column:1;grid-row:auto!important}
   .stop{padding-left:20px;border-left:4px solid var(--red)}
   .stop.e{border-color:var(--blue)}
-  .index{columns:2}
 }
 @media (max-width:480px){
   body{font-size:16px}
-  .index{columns:1}
+  .web{font-size:13.5px}.web button,.web a{padding:5px 0}.web h3{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -263,22 +270,22 @@ section{scroll-margin-top:24px}
 
   <section class="sec" id="skillset">
     <h2>Skills</h2>
-    <p class="index-note">Each skill, and where I used it. <span>Point at a project to see everything that went into it.</span></p>
-    <dl class="index" id="skills"></dl>
+    <p class="index-note"><span class="mouse">Point at a skill or a project to follow the connections.</span><span class="touch">Tap a skill or a project to follow the connections.</span></p>
+    <div class="web" id="web"></div>
   </section>
 </main>
 
-<footer class="end" id="contact">
-  <div class="wrap">
-      <h2>Hiring for machine learning, data, or AI engineering?</h2>
-      <a class="mail" href="mailto:smital@ucsd.edu">smital@ucsd.edu</a>
-      <p class="links">
-        <a href="tel:+18582147189">+1 858 214 7189</a>
-        <a href="https://www.linkedin.com/in/shubhan-mital/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/Shubhanflash22" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=ZU2NogUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-        <a href="./shubhan_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-      </p>
+<footer class="end wrap sec" id="contact">
+  <h2>Contact</h2>
+  <div class="reach">
+    <a class="mail" href="mailto:smital@ucsd.edu">smital@ucsd.edu</a>
+    <ul>
+      <li><a href="tel:+18582147189">Phone <span>+1 858 214 7189</span></a></li>
+      <li><a href="https://www.linkedin.com/in/shubhan-mital/" target="_blank" rel="noopener">LinkedIn <span>shubhan-mital</span></a></li>
+      <li><a href="https://github.com/Shubhanflash22" target="_blank" rel="noopener">GitHub <span>Shubhanflash22</span></a></li>
+      <li><a href="https://scholar.google.com/citations?hl=en&amp;user=ZU2NogUAAAAJ" target="_blank" rel="noopener">Google Scholar <span>Publications</span></a></li>
+      <li><a href="./shubhan_Resume.pdf" target="_blank" rel="noopener">Résumé <span>PDF</span></a></li>
+    </ul>
   </div>
 </footer>
 
@@ -295,7 +302,7 @@ const SKILLS = {
   "Modeling":        ["PyTorch","TensorFlow","Scikit-learn","XGBoost","Time-series forecasting","Recommender systems","Computer vision"],
   "Generative AI":   ["LangGraph","RAG","AI agents","LLM evaluation","Fine-tuning","Diffusion models"],
   "Math and decisions": ["Optimization","Bayesian inference","Hypothesis testing"],
-  "Data and systems": ["Python","SQL","PostgreSQL","Snowflake","Azure Databricks","AWS","Qlik Sense","Docker","Kubernetes","FastAPI","Java","Julia","ESP32"]
+  "Data and systems": ["Python","SQL","PostgreSQL","Snowflake","Azure Databricks","AWS","Qlik Sense","Docker","Kubernetes","FastAPI","Node.js","Java","Julia","ESP32"]
 };
 
 /* Main projects, in the order shown.
@@ -337,8 +344,8 @@ const MORE = [
   {title:"TakeMeter", body:"A fine-tuned DistilBERT that sorts cricket posts into four kinds of take.", link:G+"ai201-project3-takemeter-starter-v2026", skills:["PyTorch","Fine-tuning","Python"]},
   {title:"Better starting noise for image generation", short:"Starting noise", body:"Improves how well SDXL places objects by 10.6 points, by choosing and editing its starting noise.", link:G+"ECE-271B-Statistical-Learning-2", skills:["PyTorch","Diffusion models","Hypothesis testing","Docker","Kubernetes","Python"]},
   {title:"StayTuned", body:"Tells attentive from distracted students using a webcam and microphone. Team project.", link:G+"ECE-228-ML-for-Physical-Applications", skills:["TensorFlow","PyTorch","Computer vision","ESP32","Python"]},
-  {title:"F1 race outcome predictor", short:"F1 race outcomes", body:"Four seasons of results in PostgreSQL, three stacked models, and an app to try any starting grid.", link:G+"F1-Quali-V-Race", skills:["SQL","PostgreSQL","XGBoost","TensorFlow","Docker","Time-series forecasting","Python"]},
-  {title:"JobForge", body:"Tailors a LaTeX resume to a job description with small, checked edits, and tracks applications.", link:G+"JobForge"},
+  {title:"F1 race outcome predictor", short:"F1 race outcomes", body:"Four seasons of results in PostgreSQL, three stacked models, and an app to try any starting grid.", link:G+"F1-Quali-V-Race", skills:["SQL","PostgreSQL","XGBoost","TensorFlow","Docker","Node.js","Time-series forecasting","Python"]},
+  {title:"JobForge", body:"Tailors a LaTeX resume to a job description with small, checked edits, and tracks applications.", link:G+"JobForge", skills:["Node.js"]},
   {title:"Robot planning and control", short:"Robot planning", body:"One policy that solves 36 door-and-key mazes, 3D path planning, and trajectory tracking.", link:G+"ECE-276B-Planning-and-Learning-in-Robotics", skills:["Optimization","Python"]},
   {title:"SLAM and orientation tracking", short:"SLAM", body:"Maps a space and tracks a robot through it from lidar, cameras, and motion sensors.", link:G+"ECE-276A-Sensing-and-Estimation-in-Robotics", skills:["PyTorch","Computer vision","Python"]},
   {title:"Battery power-loss prediction", short:"Battery losses", body:"Neural networks that predict losses in flow batteries used for grid storage.", link:G+"VRFB-Power-loss-Prediction-using-Deep-learning", skills:["PyTorch","TensorFlow","Time-series forecasting","Python"]}
@@ -362,7 +369,7 @@ const HACKS = [
   {id:"arm", title:"Obstacle-avoiding robotic arm", short:"Robotic arm", skills:["Computer vision","ESP32","Python"], meta:"July 2026",
    body:"Finds the arm and its obstacles on camera, then plans a path around them, all on the device. The detector reached 0.985 mAP50 on 765 labeled frames.",
    links:[["Code","https://github.com/Shubhanflash22/arm-obstacle-avoidance"]]},
-  {id:"safe", title:"SAFE", skills:[], meta:"Reboot the Earth, April 2026",
+  {id:"safe", title:"SAFE", skills:["Node.js"], meta:"Reboot the Earth, April 2026",
    body:"Simulates how a wildfire spreads across 3D terrain from wind, fuel, moisture, and slope. You can drop water or cut a fireline and see what changes.",
    links:[["Submission","https://idea.unite.un.org/servlet/hype/IMT?documentTableId=3087910369714271678&userAction=Browse&templateName=&documentId=e54fa4ae4e524eb71c0b3b16abd2eeef"],["Code","https://github.com/Shubhanflash22/SAFE"]]}
 ];
@@ -414,17 +421,42 @@ $("#hacks").innerHTML=HACKS.map(h=>`<article class="hack" id="${h.id}"><h3>${h.t
 
 $("#more").innerHTML=MORE.map(m=>`<li><a href="${m.link}" target="_blank" rel="noopener">${m.title}</a><p>${m.body}</p></li>`).join("");
 
-/* skills index: every skill lists where it was used */
-const PLACES=[...JOBS,RESEARCH,...WORK,...HACKS,...MORE];
-$("#skills").innerHTML=Object.entries(SKILLS).map(([g,l])=>`<h3>${g}</h3>`+l.map(k=>{
-  const at=PLACES.filter(p=>(p.skills||[]).includes(k));
-  const uses=at.length>10?"Nearly everything on this page":at.map(p=>`<a href="${p.id?"#"+p.id:p.link}" data-p="${p.title}">${p.short||p.title}</a>`).join(", ");
-  return `<div><dt>${k}</dt><dd>${uses}</dd></div>`; }).join("")).join("");
-function trace(p){ const box=$("#skills"); box.classList.toggle("on",!!p);
-  box.querySelectorAll("a").forEach(a=>a.classList.toggle("same",a.dataset.p===p));
-  box.querySelectorAll("div").forEach(d=>d.classList.toggle("hit",!!p&&!!d.querySelector(".same"))); }
-["mouseover","focusin"].forEach(ev=>$("#skills").addEventListener(ev,e=>{ const a=e.target.closest("a"); trace(a&&a.dataset.p); }));
-["mouseleave","focusout"].forEach(ev=>$("#skills").addEventListener(ev,()=>trace(null)));
+/* ---------- skills web: skills on the left, places on the right ---------- */
+const web=$("#web"), GROUPS={"Work and research":[RESEARCH,...JOBS],"Projects":[...WORK,...MORE],"Hackathons":HACKS.filter(h=>h.skills.length)};
+const PLACES=Object.values(GROUPS).flat();
+web.innerHTML=`<svg aria-hidden="true"></svg><div class="from">${Object.entries(SKILLS).map(([g,l])=>`<h3>${g}</h3>`+l.map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${k}</button>`).join("")).join("")}</div>
+ <div class="to">${Object.entries(GROUPS).map(([g,l])=>`<h3>${g}</h3>`+l.map(p=>`<a href="${p.id?"#"+p.id:p.link}" data-n="${PLACES.indexOf(p)}">${p.short||p.title}</a>`).join("")).join("")}</div>`;
+let wires=[], pin=null;
+function wire(){
+  const svg=web.querySelector("svg"), o=web.getBoundingClientRect(); svg.innerHTML=""; wires=[];
+  const from=web.querySelector(".from").getBoundingClientRect(), to=web.querySelector(".to").getBoundingClientRect();
+  const g=el("linearGradient",{id:"wire",gradientUnits:"userSpaceOnUse",x1:from.right-o.left,x2:to.left-o.left,y1:0,y2:0},svg);
+  el("stop",{offset:"15%","stop-color":"var(--blue)"},g); el("stop",{offset:"85%","stop-color":"var(--red)"},g);
+  web.querySelectorAll("button").forEach(b=>{ const r=b.getBoundingClientRect(), k=b.dataset.k;
+    web.querySelectorAll("a").forEach(a=>{ if(!(PLACES[a.dataset.n].skills||[]).includes(k)) return;
+      const q=a.getBoundingClientRect(), x1=r.left-o.left+b.scrollWidth+8, x2=q.left-o.left-8, y1=r.top+r.height/2-o.top, y2=q.top+q.height/2-o.top, m=from.right-o.left+8, c=(x2-m)/2;
+      const p=el("path",{d:`M${x1},${y1}H${m}C${m+c},${y1} ${x2-c},${y2} ${x2},${y2}`},svg);
+      wires.push({p,b,a}); }); });
+  trace(pin);
+}
+function trace(n){
+  web.classList.toggle("on",!!n);
+  web.querySelectorAll(".lit,.me").forEach(x=>x.classList.remove("lit","me"));
+  web.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===pin));
+  if(!n) return; n.classList.add("lit","me");
+  wires.forEach(w=>{ if(w.a===n||w.b===n) [w.p,w.a,w.b].forEach(x=>x.classList.add("lit")); });
+}
+const touch=matchMedia("(hover:none)").matches;
+web.addEventListener("mouseover",e=>{ if(!touch) trace(e.target.closest("button,a")||pin); });
+web.addEventListener("mouseleave",()=>trace(pin));
+web.addEventListener("focusin",e=>{ if(e.target.matches(":focus-visible")) trace(e.target); });
+web.addEventListener("focusout",()=>trace(pin));
+web.addEventListener("click",e=>{ const n=e.target.closest("button,a");
+  if(!n){ pin=null; return trace(null); }
+  if(n.tagName==="A"&&!touch) return;
+  e.preventDefault(); pin=pin===n?null:n; trace(pin); });
+new ResizeObserver(wire).observe(web);
+document.fonts&&document.fonts.ready.then(wire);
 
 rails(true);
 new ResizeObserver(()=>rails()).observe($("#path"));
