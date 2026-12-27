@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shubhan Mital: machine learning and optimization</title>
-<meta name="description" content="Shubhan Mital builds forecasting models and the optimizers that act on them. MS in Machine Learning and Data Science, UC San Diego.">
+<meta name="description" content="Shubhan Mital is a Machine Learning Engineer building computer vision and AI systems. MS in Machine Learning and Data Science, UC San Diego.">
 <meta name="theme-color" content="#0B0A12">
 <style>
 @font-face{font-family:"Saira";font-weight:100 900;font-stretch:50% 125%;font-display:swap;
@@ -54,6 +54,13 @@ html{scroll-padding-top:60px}
 .intro .who{color:var(--soft);margin-top:14px;max-width:52ch}
 .portrait{width:112px;height:112px;object-fit:cover;border-radius:50%;margin-bottom:18px;display:block}
 
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(28px,4vw,60px);padding-top:clamp(40px,7vh,68px)}
+.about h2{font:600 1.3rem/1.2 var(--display);font-stretch:112%;margin-bottom:10px}
+.about p{color:var(--soft);text-wrap:pretty}
+.about a{color:var(--text)}
+.about .open{grid-column:1/-1;color:var(--text);max-width:88ch}
+
 /* ---------- timeline ---------- */
 .time{position:relative;margin-top:clamp(20px,4vh,40px);padding-top:104px;scroll-margin-top:8px}
 .time>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -77,12 +84,18 @@ html{scroll-padding-top:60px}
 .soft{color:var(--soft)}
 
 /* research */
-.research{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px clamp(32px,6vw,96px);margin-top:32px;align-items:start}
-.research .txt>*+*{margin-top:18px}
-.research .txt>.facts{margin-top:36px}
+.opening{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);margin-top:28px;align-items:start}
+.opening .lede{font:500 clamp(1.15rem,1.65vw,1.4rem)/1.5 var(--display)}
+.opening .links{margin-top:14px}
 .links{display:flex;flex-wrap:wrap;gap:8px 24px}
-.cost{background:var(--raised);border-radius:6px;padding:clamp(20px,2.6vw,34px)}
-.cost h3{font:600 1.15rem/1.3 var(--display);font-stretch:108%}
+.stages{list-style:none;margin:clamp(44px,7vh,72px) 0 0;padding:0;display:grid;gap:clamp(48px,8vh,84px)}
+.stages li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,96px);align-items:center}
+.stages h3{text-wrap:balance;font:600 clamp(1.35rem,2.1vw,1.75rem)/1.2 var(--display);font-stretch:112%;letter-spacing:-.01em}
+.stages h3 span{color:var(--red);margin-right:.55em}
+.stages .txt p{margin-top:16px;max-width:62ch}
+.stages .txt b{font-weight:700;color:var(--red)}
+.cost{--cut:26px;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));background:var(--raised);padding:clamp(20px,2.6vw,34px)}
+.cost h4{margin:0;font:600 1.15rem/1.3 var(--display);font-stretch:108%}
 .bar{margin-top:22px}
 .bar .r{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .bar .r b{font:600 1.7rem/1 var(--display)}
@@ -92,9 +105,12 @@ html{scroll-padding-top:60px}
 .bar.mine .t i{background:var(--red)}
 .bar.mine .r b{color:var(--red)}
 .cost .note{color:var(--soft);font-size:14.5px;line-height:1.5;margin-top:24px}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;margin-top:30px}
-.facts dt{font:600 1.7rem/1.1 var(--display)}
-.facts dd{color:var(--soft);font-size:15px;line-height:1.45;margin-top:4px}
+.cost svg{display:block;width:100%;margin-top:14px;overflow:visible}
+.cost svg text{font:500 14px var(--display);fill:var(--soft)}
+
+.bar.slim{margin-top:13px}
+.bar.slim .r b{font-size:1.15rem}
+.bar.slim .t{height:10px;margin-top:5px}
 
 /* work rows */
 .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:18px clamp(28px,5vw,80px);padding-block:clamp(30px,4.4vw,52px);border-bottom:1px solid var(--rule);transition:opacity .25s;scroll-margin-top:16px}
@@ -155,7 +171,7 @@ html{scroll-padding-top:60px}
 .reach a:focus-visible{outline:none}
 
 @media (max-width:880px){
-  .intro,.research,.row,.hacks,.lanes,.more ul{grid-template-columns:minmax(0,1fr)}
+  .intro,.opening,.stages li,.about,.row,.hacks,.lanes,.more ul{grid-template-columns:minmax(0,1fr)}
   .intro h1{font-size:min(17vw,8rem)}
   .nav{overflow-x:auto;scrollbar-width:none;gap:22px;height:54px}
   .nav::-webkit-scrollbar{display:none}
@@ -179,6 +195,7 @@ html{scroll-padding-top:60px}
 <div class="topbar">
   <nav class="nav wrap" aria-label="Page">
     <a class="home" href="#top">Shubhan Mital</a>
+    <a href="#about">About</a>
     <a href="#path">Education and work</a>
     <a href="#research">Research</a>
     <a href="#work">Projects</a>
@@ -193,11 +210,26 @@ html{scroll-padding-top:60px}
     <h1>Shubhan<br>Mital</h1>
     <div>
       <div id="portrait"></div>
-      <p class="say">I build models that predict what happens next, and optimizers that decide what to do about it.</p>
-      <p class="who">I am a master's student at UC San Diego, studying machine learning and data science. I came to it through mathematics and electrical engineering, and I like understanding why a model works more than using one off the shelf. Most of what I build deals with energy, cost, or time.</p>
-      <p class="who">Away from work I follow Formula 1 strategy, football tactics, and cricket scorecards, and I go on hikes.</p>
+      <p class="say">I am a Machine Learning Engineer who builds computer vision and AI systems, from research prototype to something that actually runs in production.</p>
+      <p class="who">Lately that has meant working with agentic AI systems too, pairing LLMs with more traditional optimization to solve real decision-making problems. I care less about calling an off-the-shelf model and more about understanding what is happening underneath, the math behind it, especially when that means making something work under real constraints like cost, latency, or hardware limits.</p>
     </div>
   </div>
+
+  <section class="about" id="about" aria-label="About">
+    <div>
+      <h2>Now</h2>
+      <p>I am pursuing my MS in Machine Learning and Data Science at UC San Diego. At the Yuanyuan Lab, I work on energy-aware scheduling for electric construction equipment, from recognizing what a machine is doing on video to deciding when and where it should charge. The project has been <a href="https://today.ucsd.edu/story/could-mobile-batteries-enable-electric-construction-vehicles-and-enhance-grid-resilience" target="_blank" rel="noopener">featured by UC San Diego</a>.</p>
+    </div>
+    <div>
+      <h2>Before</h2>
+      <p>I spent just over a year as a Machine Learning Engineer at Piramal Pharma, where I owned the end-to-end lifecycle of models forecasting inventory risk 24 months out, built production data pipelines, and automated pricing workflows. Earlier, as an SDE intern at Amazon, I built data validation tooling that helped prevent up to $5M in losses.</p>
+    </div>
+    <div>
+      <h2>Recently</h2>
+      <p>I have been more involved in applied AI. I built a tool that pairs an LLM reasoning loop with a solver to decide whether a household should go solar, and what to install if it should. I also hold an M.Sc. in Mathematics alongside my B.E. from BITS Pilani, and math is still how I reason through most of this.</p>
+    </div>
+    <p class="open">Exploring Applied AI Engineer, AI Engineer, Machine Learning Engineer, and Data Scientist roles across the US, and open to relocation. Always happy to talk applied ML, computer vision, or agentic systems, so <a href="#contact">feel free to reach out</a>.</p>
+  </section>
 
   <section class="time" id="path" aria-label="Education and work">
     <svg id="rails" aria-hidden="true"></svg>
@@ -216,7 +248,7 @@ html{scroll-padding-top:60px}
         <h3>Machine Learning Engineer</h3><p class="meta">Piramal Pharma, Mumbai</p>
         <ul>
           <li>Owned a model that forecasts which inventory will run out or expire up to 24 months ahead. The LSTM and XGBoost ensemble flagged 90% of at-risk items in historical backtests.</li>
-          <li>Took more than four data pipelines from design to production on Azure Databricks, ADF, and Snowflake, improving processing efficiency by 60%.</li>
+          <li>Took more than four data pipelines from design to production on Azure Databricks, ADF, and Snowflake, cutting processing time by 60%.</li>
           <li>Built Qlik Sense dashboards used by 20+ teams, and automated pricing workflows, cutting turnaround time by 70%.</li>
         </ul>
       </article>
@@ -248,31 +280,52 @@ html{scroll-padding-top:60px}
 
   <section class="sec" id="research">
     <h2>Research</h2>
-    <div class="research">
-      <div class="txt">
-        <p class="lede">Electric excavators cannot easily drive to a charger. A charger has to come to them, and it has to arrive before the battery runs out and without buying power at the worst time of day.</p>
-        <p>At the Yuanyuan Lab at UC San Diego, I work on that whole chain. A vision pipeline watches jobsite footage and works out what the excavator is doing. A Bayesian model turns each activity into a power estimate, with its uncertainty. Then a stochastic controller plans the charger's route, the charging, and the work together, and replans as the day goes on.</p>
-        <p>I am the first author of the paper, submitted to IEEE PESGM 2027.</p>
+    <div class="opening">
+      <p class="lede">Electric excavators cannot easily drive to a charger. A charger has to come to them, before the battery runs out and without buying power at the worst time of day. I work on the whole chain that makes that possible: raw jobsite video goes in, and a charging schedule comes out.</p>
+      <div>
+        <p>First author of <em>Probabilistic Power Estimation and MPC-based Scheduling of Construction Electric Vehicles Supported by Mobile Charging Stations</em>, submitted to IEEE PESGM 2027.</p>
         <p class="links">
           <a href="https://arxiv.org/abs/2611.20392" target="_blank" rel="noopener">Read the paper</a>
           <a href="https://github.com/Shubhanflash22/CEV-MCS-MPC-Joint-Scheduling" target="_blank" rel="noopener">Scheduling code</a>
           <a href="https://github.com/Shubhanflash22/Optimizing-On-Site-EV-Charging-for-Construction-Equipment" target="_blank" rel="noopener">Vision and power code</a>
           <a href="https://yyshi.eng.ucsd.edu" target="_blank" rel="noopener">Lab</a>
-          <a href="https://today.ucsd.edu/story/could-mobile-batteries-enable-electric-construction-vehicles-and-enhance-grid-resilience" target="_blank" rel="noopener">UC San Diego on the project</a>
         </p>
-        <dl class="facts">
-          <div><dt>87.9%</dt><dd>accuracy across 5 excavator activities, on 11 videos</dd></div>
-          <div><dt>0.119 kWh</dt><dd>mean error when predicting energy use</dd></div>
-        </dl>
       </div>
-      <div class="cost">
-        <h3>Average operating cost over 100 simulated runs</h3>
+    </div>
+
+    <ol class="stages">
+      <li>
+        <div class="txt">
+          <h3><span>1</span>See what the machine is doing</h3>
+          <p>I built a multi-stage computer vision pipeline that turns 34+ hours of raw construction footage into a frame-by-frame record of activity. YOLOv8 finds the excavator, DeepSORT follows it, a physics check on its motion catches idling, and a 3D ResNet-18, fine-tuned on a dataset of 306,780 labeled clips, tells digging, loading, swinging, and travelling apart.</p>
+          <p>It is right on <b>87.9%</b> of 169,101 validation frames across 11 videos. That edges past the 87.6% of a published system that had only 3 activities to choose from, while mine separates 5.</p>
+        </div>
+        <div class="cost" id="recall"><h4>How often it recognizes each activity</h4></div>
+      </li>
+      <li>
+        <div class="txt">
+          <h3><span>2</span>Learn how much power each activity takes</h3>
+          <p>I matched labeled video of a working electric excavator with its battery readings, second by second, and fit a Bayesian regression to find the power behind each activity.</p>
+          <p>The result is a full probability distribution for each one, not a single guess, so the scheduler knows both the number and how much to trust it. Its energy predictions are off by only <b>0.119 kWh</b> on average, better than the standard least-squares fit.</p>
+        </div>
+        <div class="cost"><h4>Power drawn by each activity, with uncertainty</h4><svg id="power" viewBox="0 0 520 250" role="img" aria-label="Estimated power: digging 4.77 kW, travelling 4.65, loading and swinging 3.17, idling 0.07"></svg>
+          <p class="note">A narrower peak means the model is more certain.</p></div>
+      </li>
+      <li>
+        <div class="txt">
+          <h3><span>3</span>Decide where the charger goes, and when</h3>
+          <p>I developed a stochastic Model Predictive Controller that plans the charger's route, the charging, and the excavator's work together. It weighs electricity prices, demand charges, carbon, and unfinished work, and solves the problem again every 15 minutes, 96 times a day.</p>
+          <p>Rather than planning for an average day, it samples five possible ones and commits only to a next move that works in all of them. That cut the average cost by <b>60.2%</b> against planning once, and by <b>23.3%</b> against a controller that ignores uncertainty. Planning once left the equipment undercharged in 66 of 100 runs. Mine never did.</p>
+        </div>
+        <div class="cost">
+        <h4>Average operating cost over 100 simulated runs</h4>
         <div class="bar"><div class="r"><span>Plan once, never adjust</span><b>$280</b></div><div class="t"><i style="width:26.1%"></i><i class="pen" style="width:73.9%"></i></div></div>
         <div class="bar"><div class="r"><span>Replan, assuming average power use</span><b>$145</b></div><div class="t"><i style="width:51.8%"></i></div></div>
         <div class="bar mine"><div class="r"><span>Replan across 5 sampled scenarios</span><b>$111</b></div><div class="t"><i style="width:39.6%"></i></div></div>
         <p class="note">The striped part, $207, is a penalty for ending the day undercharged. Both replanning controllers avoid it completely. Planning for uncertainty then saves another 23.3%.</p>
       </div>
-    </div>
+      </li>
+    </ol>
   </section>
 
   <section class="sec" id="work">
@@ -473,6 +526,20 @@ web.addEventListener("click",e=>{ const n=e.target.closest("button,a");
   e.preventDefault(); pin=pin===n?null:n; trace(pin); });
 new ResizeObserver(wire).observe(web);
 document.fonts&&document.fonts.ready.then(wire);
+
+/* research figures: recall per activity, and power estimates (mean, standard deviation in kW) */
+$("#recall").insertAdjacentHTML("beforeend",[["Idling",98.1],["Digging",87.9],["Travelling",83.3],["Loading",72.8],["Swinging",72.4]].map(([n,v])=>
+  `<div class="bar slim"><div class="r"><span>${n}</span><b>${Math.round(v)}%</b></div><div class="t"><i style="width:${v}%"></i></div></div>`).join(""));
+{ const svg=$("#power"), X=k=>16+k/7*488, base=214;
+  el("line",{x1:X(0),x2:X(7),y1:base,y2:base,stroke:"var(--rule)","stroke-width":2},svg);
+  for(let k=0;k<=7;k++){ const t=el("text",{x:X(k),y:base+24,"text-anchor":"middle"},svg); t.textContent=k===7?"7 kW":k; }
+  [["Idling",.07,.05,"var(--blue)",58,16],["Loading and swinging",3.17,.18,"var(--blue)",0,0],["Travelling",4.65,.39,"var(--blue)",0,0],["Digging",4.77,.21,"var(--red)",0,0]].forEach(([n,m,sd,c])=>{
+    const h=Math.min(1,.18/sd)*150; let d=`M${X(Math.max(0,m-4*sd))},${base}`;
+    for(let i=0;i<=80;i++){ const v=Math.max(0,m-4*sd)+(m+4*sd-Math.max(0,m-4*sd))*i/80; d+=`L${X(v).toFixed(1)},${(base-h*Math.exp(-((v-m)**2)/(2*sd*sd))).toFixed(1)}`; }
+    el("path",{d:d+`V${base}Z`,fill:c,"fill-opacity":.28,stroke:c,"stroke-width":2},svg);
+    const L={Idling:[X(.07)+14,base-140,"start"],"Loading and swinging":[X(3.17),base-164,"middle"],Travelling:[X(4.65)+48,base-46,"start"],Digging:[X(4.77)+12,base-138,"start"]}[n];
+    const t=el("text",{x:L[0],y:L[1],"text-anchor":L[2]},svg); t.textContent=`${n} ${m}`; t.style.fill="var(--text)"; });
+}
 
 rails(true);
 
