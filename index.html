@@ -115,33 +115,40 @@ section{scroll-margin-top:24px}
 .more ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(32px,6vw,96px);margin-top:24px}
 .more a,.more b{font-weight:600}
 .more p{color:var(--soft);font-size:16px;line-height:1.5;margin-top:2px;max-width:52ch}
-.skills{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:16px clamp(28px,5vw,80px);margin-top:28px}
-.skills dt{color:var(--soft)}
-.skills button{padding:3px 0;margin-right:20px;text-align:left}
-.skills button:hover{color:var(--blue)}
-.skills button[aria-pressed=true]{color:var(--red);text-decoration:underline;text-underline-offset:.22em}
-.status{margin-top:26px;min-height:1.6em;color:var(--soft)}
+.index{columns:3;column-gap:clamp(32px,5vw,80px);margin-top:36px}
+.index h3{font:600 1.15rem/1.3 var(--display);font-stretch:108%;color:var(--blue);margin-bottom:14px;break-after:avoid}
+.index div+h3{margin-top:34px}
+.index div{break-inside:avoid;margin-bottom:14px}
+.index dt{font-weight:600;line-height:1.35}
+.index dd{color:var(--soft);font-size:15.5px;line-height:1.5}
+.index a{text-decoration:none;transition:color .15s}
+.index.on dt,.index.on dd{color:#5d596d}
+.index.on .hit dt{color:var(--text)}
+.index a.same,.index a:hover{color:var(--red)}
+.index-note{margin-top:14px;color:var(--soft);max-width:72ch}
+@media (hover:none){.index-note span{display:none}}
+
 .hacks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(32px,6vw,96px);margin-top:32px}
 .hack p.body{margin-top:12px;max-width:58ch}
 .hack .links{margin-top:12px;font-size:15.5px}
-
 .end{margin-top:clamp(84px,13vh,150px);border-top:1px solid var(--rule);padding-block:clamp(40px,7vh,76px)}
 .end h2{font:600 clamp(1.7rem,3.4vw,2.8rem)/1.12 var(--display);font-stretch:112%;letter-spacing:-.02em;max-width:18ch}
 .end .mail{display:inline-block;margin-top:20px;font-size:1.2rem}
 .end .links{margin-top:18px}
 
 @media (max-width:880px){
-  .intro,.research,.row,.hacks,.lanes,.more ul,.skills{grid-template-columns:minmax(0,1fr)}
+  .intro,.research,.row,.hacks,.lanes,.more ul{grid-template-columns:minmax(0,1fr)}
   .nav{justify-content:flex-start}
   .time{padding-top:8px}.time>svg{display:none}
   .lanes{gap:44px}
   .e,.w{grid-column:1;grid-row:auto!important}
   .stop{padding-left:20px;border-left:4px solid var(--red)}
   .stop.e{border-color:var(--blue)}
-  .skills{gap:4px}.skills dd{margin-bottom:16px}
+  .index{columns:2}
 }
 @media (max-width:480px){
   body{font-size:16px}
+  .index{columns:1}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -179,7 +186,7 @@ section{scroll-margin-top:24px}
         <h3>Machine Learning Researcher</h3><p class="meta">Yuanyuan Lab, UC San Diego</p>
         <p class="d">I work on keeping electric construction equipment charged, from recognizing what an excavator is doing on video to deciding when its charger should arrive. <a href="#research">More about the research</a></p>
       </article>
-      <article class="stop w" style="grid-row:2">
+      <article class="stop w" id="piramal" style="grid-row:2">
         <p class="when">Sept 2024 to Sept 2025</p>
         <h3>Machine Learning Engineer</h3><p class="meta">Piramal Pharma, Mumbai</p>
         <ul>
@@ -188,7 +195,7 @@ section{scroll-margin-top:24px}
           <li>Built Qlik Sense dashboards used by 20+ teams, and automated pricing workflows, cutting turnaround time by 70%.</li>
         </ul>
       </article>
-      <article class="stop w" style="grid-row:3">
+      <article class="stop w" id="piramal-intern" style="grid-row:3">
         <p class="when">Jan 2024 to June 2024</p>
         <h3>Data Science Intern</h3><p class="meta">Piramal Pharma, Mumbai</p>
         <ul>
@@ -196,7 +203,7 @@ section{scroll-margin-top:24px}
           <li>Automated price scrapers, shipment trackers, and sales reports across 3+ online marketplaces, raising data accuracy to 90%.</li>
         </ul>
       </article>
-      <article class="stop w" style="grid-row:4">
+      <article class="stop w" id="amazon" style="grid-row:4">
         <p class="when">July 2023 to Dec 2023</p>
         <h3>Software Development Engineer Intern</h3><p class="meta">Amazon, Bangalore</p>
         <ul>
@@ -256,8 +263,8 @@ section{scroll-margin-top:24px}
 
   <section class="sec" id="skillset">
     <h2>Skills</h2>
-    <dl class="skills" id="skills"></dl>
-    <p class="status" id="status" aria-live="polite">Pick a skill to see where I used it.</p>
+    <p class="index-note">Each skill, and where I used it. <span>Point at a project to see everything that went into it.</span></p>
+    <dl class="index" id="skills"></dl>
   </section>
 </main>
 
@@ -288,7 +295,7 @@ const SKILLS = {
   "Modeling":        ["PyTorch","TensorFlow","Scikit-learn","XGBoost","Time-series forecasting","Recommender systems","Computer vision"],
   "Generative AI":   ["LangGraph","RAG","AI agents","LLM evaluation","Fine-tuning","Diffusion models"],
   "Math and decisions": ["Optimization","Bayesian inference","Hypothesis testing"],
-  "Data and systems": ["Python","SQL","PostgreSQL","Julia","Docker","Kubernetes","FastAPI","ESP32"]
+  "Data and systems": ["Python","SQL","PostgreSQL","Snowflake","Azure Databricks","AWS","Qlik Sense","Docker","Kubernetes","FastAPI","Java","Julia","ESP32"]
 };
 
 /* Main projects, in the order shown.
@@ -300,7 +307,7 @@ const WORK = [
    body:"Tells a San Diego household how many solar panels and batteries to buy. A language model handles the conversation, but it never does the math: every sizing and cost decision goes to a solver. Each answer then passes three checks before anyone sees it. Tested on 20 household scenarios.",
    skills:["LangGraph","AI agents","RAG","LLM evaluation","Optimization","Python","Kubernetes"],
    links:[["Agent code","https://github.com/Shubhanflash22/pv_cell_Agent"],["LLM-only version","https://github.com/Shubhanflash22/pv_cell_LLM"],["Course repo","https://github.com/Shubhanflash22/ECE-285-Agentic-AI-in-Smartgrids"]]},
-  {id:"goodreads", title:"Goodreads recommender", meta:"Course project, CSE 258. Fall 2026",
+  {id:"goodreads", title:"Goodreads recommender", short:"Goodreads", meta:"Course project, CSE 258. Fall 2026",
    gap:{big:"27%", what:"lower rating error than the course baseline", from:.743,to:.540,max:.743,fl:"0.743 baseline",tl:"0.540"},
    body:"Six prediction tasks on Goodreads data: ratings, what someone reads next, and how long until they do. I wrote the matrix factorization from scratch and stacked it with neural and boosted-tree models. It beat the baseline on all six, and next-book accuracy went from 81.9% to 92.1%.",
    skills:["PyTorch","Recommender systems","Scikit-learn","Python"],
@@ -310,7 +317,7 @@ const WORK = [
    body:"Predicts where each driver will finish, using only what is known before the race. That rule shaped all 56 features. I compared 11 model families on past seasons and kept the whole 2025 season untouched for the final test.",
    skills:["XGBoost","Scikit-learn","Time-series forecasting","Hypothesis testing","Python"],
    links:[["Code","https://github.com/Shubhanflash22/CSE-258-Recommenders-System-Web-Mining"]]},
-  {id:"sr", title:"Super-resolution that stays faithful", meta:"Team of three, ECE 285. Fall 2026",
+  {id:"sr", title:"Super-resolution that stays faithful", short:"Super-resolution", meta:"Team of three, ECE 285. Fall 2026",
    gap:{big:"40%", what:"of the compute, for 90 to 95% of the perceptual gain", from:100,to:40,max:100,fl:"100% full run",tl:"40%"},
    body:"Diffusion models sharpen a small image by inventing detail, and sometimes they invent too much. We added a dial for how much the model may make up, and a constraint that keeps the result consistent with the original. Checked on 85,368 scored outputs.",
    skills:["PyTorch","Diffusion models","Computer vision","Hypothesis testing","Kubernetes","Python"],
@@ -328,16 +335,21 @@ const MORE = [
   {title:"The Unofficial Guide", body:"Answers questions from 14 regional guides, cites its sources, and refuses when the guides do not cover it.", link:G+"ai201-project1-unofficial-guide-starter-v2026", skills:["RAG","LLM evaluation","Python"]},
   {title:"FitFindr", body:"A shopping agent that searches thrift listings, compares prices, and suggests an outfit.", link:G+"ai201-project2-fitfindr-starter-v2026", skills:["AI agents","LLM evaluation","Python"]},
   {title:"TakeMeter", body:"A fine-tuned DistilBERT that sorts cricket posts into four kinds of take.", link:G+"ai201-project3-takemeter-starter-v2026", skills:["PyTorch","Fine-tuning","Python"]},
-  {title:"Better starting noise for image generation", body:"Improves how well SDXL places objects by 10.6 points, by choosing and editing its starting noise.", link:G+"ECE-271B-Statistical-Learning-2", skills:["PyTorch","Diffusion models","Hypothesis testing","Docker","Kubernetes","Python"]},
+  {title:"Better starting noise for image generation", short:"Starting noise", body:"Improves how well SDXL places objects by 10.6 points, by choosing and editing its starting noise.", link:G+"ECE-271B-Statistical-Learning-2", skills:["PyTorch","Diffusion models","Hypothesis testing","Docker","Kubernetes","Python"]},
   {title:"StayTuned", body:"Tells attentive from distracted students using a webcam and microphone. Team project.", link:G+"ECE-228-ML-for-Physical-Applications", skills:["TensorFlow","PyTorch","Computer vision","ESP32","Python"]},
-  {title:"F1 race outcome predictor", body:"Four seasons of results in PostgreSQL, three stacked models, and an app to try any starting grid.", link:G+"F1-Quali-V-Race", skills:["SQL","PostgreSQL","XGBoost","TensorFlow","Docker","Time-series forecasting","Python"]},
+  {title:"F1 race outcome predictor", short:"F1 race outcomes", body:"Four seasons of results in PostgreSQL, three stacked models, and an app to try any starting grid.", link:G+"F1-Quali-V-Race", skills:["SQL","PostgreSQL","XGBoost","TensorFlow","Docker","Time-series forecasting","Python"]},
   {title:"JobForge", body:"Tailors a LaTeX resume to a job description with small, checked edits, and tracks applications.", link:G+"JobForge"},
-  {title:"Robot planning and control", body:"One policy that solves 36 door-and-key mazes, 3D path planning, and trajectory tracking.", link:G+"ECE-276B-Planning-and-Learning-in-Robotics", skills:["Optimization","Python"]},
-  {title:"SLAM and orientation tracking", body:"Maps a space and tracks a robot through it from lidar, cameras, and motion sensors.", link:G+"ECE-276A-Sensing-and-Estimation-in-Robotics", skills:["PyTorch","Computer vision","Python"]},
-  {title:"Battery power-loss prediction", body:"Neural networks that predict losses in flow batteries used for grid storage.", link:G+"VRFB-Power-loss-Prediction-using-Deep-learning", skills:["PyTorch","TensorFlow","Time-series forecasting","Python"]}
+  {title:"Robot planning and control", short:"Robot planning", body:"One policy that solves 36 door-and-key mazes, 3D path planning, and trajectory tracking.", link:G+"ECE-276B-Planning-and-Learning-in-Robotics", skills:["Optimization","Python"]},
+  {title:"SLAM and orientation tracking", short:"SLAM", body:"Maps a space and tracks a robot through it from lidar, cameras, and motion sensors.", link:G+"ECE-276A-Sensing-and-Estimation-in-Robotics", skills:["PyTorch","Computer vision","Python"]},
+  {title:"Battery power-loss prediction", short:"Battery losses", body:"Neural networks that predict losses in flow batteries used for grid storage.", link:G+"VRFB-Power-loss-Prediction-using-Deep-learning", skills:["PyTorch","TensorFlow","Time-series forecasting","Python"]}
 ];
 
-/* Skills used in the research section, so they light up too. */
+/* Skills used in the research section and in jobs. */
+const JOBS = [
+  {id:"piramal", title:"Piramal", skills:["XGBoost","Time-series forecasting","Python","Snowflake","Azure Databricks","Qlik Sense"]},
+  {id:"piramal-intern", title:"Piramal internship", skills:["Python","SQL"]},
+  {id:"amazon", title:"Amazon", skills:["Java","AWS"]}
+];
 const RESEARCH = {id:"research", title:"Research", skills:["PyTorch","Computer vision","Fine-tuning","Bayesian inference","Optimization","Python","Julia"]};
 
 const HACKS = [
@@ -347,7 +359,7 @@ const HACKS = [
   {id:"headroom", title:"Headroom", skills:["Optimization","FastAPI","Docker","Python"], meta:"Cal Hacks 13.0, September 2026",
    body:"Keeps a power line from overheating in a storm by deciding which loads to switch off, lowest priority first. It plans 48 hours ahead over 10 weather scenarios and corrects itself every 15 minutes.",
    links:[["Devpost","https://devpost.com/software/headroom-pu48b3"],["Video","https://www.youtube.com/watch?v=9PWmdQWXwss"],["Code","https://github.com/Shubhanflash22/Headroom"]]},
-  {id:"arm", title:"Obstacle-avoiding robotic arm", skills:["Computer vision","ESP32","Python"], meta:"July 2026",
+  {id:"arm", title:"Obstacle-avoiding robotic arm", short:"Robotic arm", skills:["Computer vision","ESP32","Python"], meta:"July 2026",
    body:"Finds the arm and its obstacles on camera, then plans a path around them, all on the device. The detector reached 0.985 mAP50 on 765 labeled frames.",
    links:[["Code","https://github.com/Shubhanflash22/arm-obstacle-avoidance"]]},
   {id:"safe", title:"SAFE", skills:[], meta:"Reboot the Earth, April 2026",
@@ -402,11 +414,17 @@ $("#hacks").innerHTML=HACKS.map(h=>`<article class="hack" id="${h.id}"><h3>${h.t
 
 $("#more").innerHTML=MORE.map(m=>`<li><a href="${m.link}" target="_blank" rel="noopener">${m.title}</a><p>${m.body}</p></li>`).join("");
 
-$("#skills").innerHTML=Object.entries(SKILLS).map(([g,l])=>`<dt>${g}</dt><dd>${l.map(s=>`<button type="button" data-s="${s}" aria-pressed="false">${s}</button>`).join("")}</dd>`).join("");
-$("#skills").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const k=b.dataset.s;
-  $("#skills").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  const at=[RESEARCH,...WORK,...HACKS,...MORE].filter(p=>(p.skills||[]).includes(k)).map(p=>`<a href="${p.id?"#"+p.id:p.link}">${p.title}</a>`);
-  $("#status").innerHTML=`${k}: ${at.join(", ")}.`; });
+/* skills index: every skill lists where it was used */
+const PLACES=[...JOBS,RESEARCH,...WORK,...HACKS,...MORE];
+$("#skills").innerHTML=Object.entries(SKILLS).map(([g,l])=>`<h3>${g}</h3>`+l.map(k=>{
+  const at=PLACES.filter(p=>(p.skills||[]).includes(k));
+  const uses=at.length>10?"Nearly everything on this page":at.map(p=>`<a href="${p.id?"#"+p.id:p.link}" data-p="${p.title}">${p.short||p.title}</a>`).join(", ");
+  return `<div><dt>${k}</dt><dd>${uses}</dd></div>`; }).join("")).join("");
+function trace(p){ const box=$("#skills"); box.classList.toggle("on",!!p);
+  box.querySelectorAll("a").forEach(a=>a.classList.toggle("same",a.dataset.p===p));
+  box.querySelectorAll("div").forEach(d=>d.classList.toggle("hit",!!p&&!!d.querySelector(".same"))); }
+["mouseover","focusin"].forEach(ev=>$("#skills").addEventListener(ev,e=>{ const a=e.target.closest("a"); trace(a&&a.dataset.p); }));
+["mouseleave","focusout"].forEach(ev=>$("#skills").addEventListener(ev,()=>trace(null)));
 
 rails(true);
 new ResizeObserver(()=>rails()).observe($("#path"));
