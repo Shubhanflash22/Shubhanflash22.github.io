@@ -143,13 +143,16 @@ html{scroll-padding-top:60px}
 .hack .links{margin-top:12px;font-size:15.5px}
 .end{padding-bottom:clamp(56px,9vh,100px)}
 .sec.end>h2{font-weight:800}
-.reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:32px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
-.reach a{display:block;height:100%;padding:clamp(18px,2.2vw,30px);background:var(--ground);text-decoration:none;transition:background-color .15s}
-.reach span{display:block;color:var(--soft);font-size:15px}
-.reach b{display:block;margin-top:6px;font:600 clamp(1rem,1.75vw,1.45rem)/1.25 var(--display);font-stretch:106%;transition:color .15s}
-.reach a:hover{background:var(--raised)}
-.reach a:hover b{color:var(--red)}
-.reach a:focus-visible{outline-offset:-4px}
+.reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:32px}
+.reach a{--cut:26px;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:34px;height:100%;padding:clamp(18px,2vw,28px);background:var(--raised);text-decoration:none;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.reach a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,var(--blue),var(--red));clip-path:inset(0 100% 0 0);transition:clip-path .38s cubic-bezier(.3,0,.1,1)}
+.reach a:hover::before,.reach a:focus-visible::before{clip-path:inset(0)}
+.reach span{font:500 15px/1.2 var(--display);font-stretch:112%;color:var(--blue);transition:color .2s}
+.reach li:nth-child(even) span{color:var(--red)}
+.reach b{font:600 clamp(1.05rem,1.95vw,1.65rem)/1.15 var(--display);font-stretch:122%;letter-spacing:-.01em;white-space:nowrap}
+.reach a:hover span,.reach a:focus-visible span{color:#fff!important}
+.reach a:focus-visible{outline:none}
 
 @media (max-width:880px){
   .intro,.research,.row,.hacks,.lanes,.more ul{grid-template-columns:minmax(0,1fr)}
@@ -165,7 +168,7 @@ html{scroll-padding-top:60px}
 }
 @media (max-width:480px){
   body{font-size:16px}
-  .reach{grid-template-columns:repeat(2,minmax(0,1fr))}.reach a{padding:16px 14px}
+  .reach{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.reach a{--cut:16px;padding:16px 14px;gap:24px}.reach b{font-size:clamp(.92rem,4vw,1.4rem);font-stretch:104%}
   .web{font-size:13.5px}.web button,.web a{padding:5px 0}.web h3{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
