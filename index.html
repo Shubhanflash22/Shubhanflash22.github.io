@@ -52,14 +52,10 @@ html{scroll-padding-top:60px}
 .intro h1{font:600 clamp(3.4rem,10.2vw,9.2rem)/.88 var(--display);font-stretch:125%;letter-spacing:-.035em;margin-left:-.04em}
 .intro .say{font:500 clamp(1.25rem,1.9vw,1.6rem)/1.32 var(--display);font-stretch:104%;text-wrap:balance}
 .intro .who{color:var(--soft);margin-top:14px;max-width:52ch}
+.intro .who a{color:var(--text)}
+.intro .open{color:var(--text)}
+#about{scroll-margin-top:80px}
 .portrait{width:112px;height:112px;object-fit:cover;border-radius:50%;margin-bottom:18px;display:block}
-
-/* ---------- about ---------- */
-.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(28px,4vw,60px);padding-top:clamp(40px,7vh,68px)}
-.about h2{font:600 1.3rem/1.2 var(--display);font-stretch:112%;margin-bottom:10px}
-.about p{color:var(--soft);text-wrap:pretty}
-.about a{color:var(--text)}
-.about .open{grid-column:1/-1;color:var(--text);max-width:88ch}
 
 /* ---------- timeline ---------- */
 .time{position:relative;margin-top:clamp(20px,4vh,40px);padding-top:104px;scroll-margin-top:8px}
@@ -171,7 +167,7 @@ html{scroll-padding-top:60px}
 .reach a:focus-visible{outline:none}
 
 @media (max-width:880px){
-  .intro,.opening,.stages li,.about,.row,.hacks,.lanes,.more ul{grid-template-columns:minmax(0,1fr)}
+  .intro,.opening,.stages li,.row,.hacks,.lanes,.more ul{grid-template-columns:minmax(0,1fr)}
   .intro h1{font-size:min(17vw,8rem)}
   .nav{overflow-x:auto;scrollbar-width:none;gap:22px;height:54px}
   .nav::-webkit-scrollbar{display:none}
@@ -206,30 +202,15 @@ html{scroll-padding-top:60px}
   </nav>
 </div>
 <header class="wrap">
-  <div class="intro">
+  <div class="intro" id="about">
     <h1>Shubhan<br>Mital</h1>
     <div>
       <div id="portrait"></div>
       <p class="say">I am a Machine Learning Engineer who builds computer vision and AI systems, from research prototype to something that actually runs in production.</p>
-      <p class="who">Lately that has meant working with agentic AI systems too, pairing LLMs with more traditional optimization to solve real decision-making problems. I care less about calling an off-the-shelf model and more about understanding what is happening underneath, the math behind it, especially when that means making something work under real constraints like cost, latency, or hardware limits.</p>
+      <p class="who">I work where AI meets optimization, pairing LLMs and vision models with the math that turns their output into decisions. I am pursuing my MS at UC San Diego and researching energy-aware scheduling at the Yuanyuan Lab, in a project <a href="https://today.ucsd.edu/story/could-mobile-batteries-enable-electric-construction-vehicles-and-enhance-grid-resilience" target="_blank" rel="noopener">featured by UC San Diego</a>. Before that, I was a Machine Learning Engineer at Piramal Pharma and an SDE intern at Amazon.</p>
+      <p class="who open">Exploring Applied AI Engineer, AI Engineer, Machine Learning Engineer, and Data Scientist roles across the US, and open to relocation. Always happy to talk applied ML, computer vision, or agentic systems, so <a href="#contact">feel free to reach out</a>.</p>
     </div>
   </div>
-
-  <section class="about" id="about" aria-label="About">
-    <div>
-      <h2>Now</h2>
-      <p>I am pursuing my MS in Machine Learning and Data Science at UC San Diego. At the Yuanyuan Lab, I work on energy-aware scheduling for electric construction equipment, from recognizing what a machine is doing on video to deciding when and where it should charge. The project has been <a href="https://today.ucsd.edu/story/could-mobile-batteries-enable-electric-construction-vehicles-and-enhance-grid-resilience" target="_blank" rel="noopener">featured by UC San Diego</a>.</p>
-    </div>
-    <div>
-      <h2>Before</h2>
-      <p>I spent just over a year as a Machine Learning Engineer at Piramal Pharma, where I owned the end-to-end lifecycle of models forecasting inventory risk 24 months out, built production data pipelines, and automated pricing workflows. Earlier, as an SDE intern at Amazon, I built data validation tooling that helped prevent up to $5M in losses.</p>
-    </div>
-    <div>
-      <h2>Recently</h2>
-      <p>I have been more involved in applied AI. I built a tool that pairs an LLM reasoning loop with a solver to decide whether a household should go solar, and what to install if it should. I also hold an M.Sc. in Mathematics alongside my B.E. from BITS Pilani, and math is still how I reason through most of this.</p>
-    </div>
-    <p class="open">Exploring Applied AI Engineer, AI Engineer, Machine Learning Engineer, and Data Scientist roles across the US, and open to relocation. Always happy to talk applied ML, computer vision, or agentic systems, so <a href="#contact">feel free to reach out</a>.</p>
-  </section>
 
   <section class="time" id="path" aria-label="Education and work">
     <svg id="rails" aria-hidden="true"></svg>
@@ -241,7 +222,13 @@ html{scroll-padding-top:60px}
       <article class="stop w" style="grid-row:1" data-top>
         <p class="when">Oct 2025 to now</p>
         <h3>Machine Learning Researcher</h3><p class="meta">Yuanyuan Lab, UC San Diego</p>
-        <p class="d">I work on keeping electric construction equipment charged, from recognizing what an excavator is doing on video to deciding when its charger should arrive. <a href="#research">More about the research</a></p>
+        <ul>
+          <li>First author of research on energy-aware scheduling for electric construction equipment, combining computer vision, probabilistic modeling, and stochastic control. Submitted to IEEE PESGM 2027.</li>
+          <li>Built a multi-stage vision pipeline (YOLOv8, DeepSORT, 3D ResNet-18) that converts 34+ hours of jobsite footage into excavator activity timelines, with 87.9% accuracy across five classes.</li>
+          <li>Modeled the power draw of each activity with Bayesian regression, so the controller plans with quantified uncertainty instead of point estimates.</li>
+          <li>Developed a scenario-based stochastic MPC that co-optimizes charger routing, charging, and excavator work, cutting simulated operating cost by 60.2% against open-loop scheduling and 23.3% against deterministic MPC.</li>
+        </ul>
+        <p class="d"><a href="#research">See the full research</a></p>
       </article>
       <article class="stop w" id="piramal" style="grid-row:2">
         <p class="when">Sept 2024 to Sept 2025</p>
